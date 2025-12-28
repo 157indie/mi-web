@@ -1,0 +1,436 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boda Rodrigo & Estefany - 2026</title>
+    
+    <!-- Fuentes y Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #b8860b;
+            --cream: #f9f7f2;
+            --stone: #1a1a1a;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--cream);
+            margin: 0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .font-serif-elegant { font-family: 'Playfair Display', serif; }
+        .font-cursive { font-family: 'Great Vibes', cursive; }
+        .font-garamond { font-family: 'Cormorant Garamond', serif; }
+
+        /* --- SOBRE ANIMADO --- */
+        #envelope-container {
+            position: fixed;
+            inset: 0;
+            z-index: 500;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 1.2s ease-in-out;
+        }
+
+        .envelope-wrapper {
+            perspective: 1000px;
+            cursor: pointer;
+            transition: transform 0.4s ease;
+        }
+        .envelope-wrapper:hover { transform: scale(1.05) rotate(-1deg); }
+
+        .envelope {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            background: var(--stone);
+            box-shadow: 0 40px 60px rgba(0,0,0,0.4);
+        }
+
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            z-index: 2;
+            border-top: 120px solid #2a2a2a;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            transform-origin: top;
+            transition: all 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .envelope.open::before { transform: rotateX(180deg); z-index: 0; }
+
+        .letter {
+            position: absolute;
+            bottom: 0;
+            left: 5%;
+            width: 90%;
+            height: 85%;
+            background: #fff;
+            transition: all 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            border: 1px solid #f0f0f0;
+        }
+
+        .envelope.open .letter { transform: translateY(-120px); height: 115%; }
+
+        /* --- POLAROID EFFECT --- */
+        .polaroid {
+            background: white;
+            padding: 1.5rem 1.5rem 5rem 1.5rem;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+            transform: rotate(-2deg) translateY(40px);
+            transition: all 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+            opacity: 0;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .polaroid.reveal {
+            opacity: 1;
+            transform: rotate(0deg) translateY(0);
+        }
+
+        .polaroid-img-container {
+            position: relative;
+            aspect-ratio: 4/5;
+            overflow: hidden;
+            background: #f0f0f0;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 15s ease-out;
+        }
+
+        .polaroid.reveal img { transform: scale(1.1); }
+
+        /* --- PARTICULAS --- */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+            animation: float-particle linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes float-particle {
+            0% { transform: translateY(0) rotate(0); opacity: 0; }
+            20% { opacity: 0.3; }
+            80% { opacity: 0.3; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .hidden-content { display: none; }
+        
+        .btn-gold {
+            background: var(--stone);
+            color: white;
+            padding: 1.2rem 3rem;
+            text-transform: uppercase;
+            letter-spacing: 0.4em;
+            font-size: 0.75rem;
+            transition: all 0.4s;
+            display: inline-block;
+        }
+        .btn-gold:hover {
+            background: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(184, 134, 11, 0.3);
+        }
+
+        .divider {
+            width: 60px;
+            height: 1px;
+            background: var(--gold);
+            margin: 2rem auto;
+            opacity: 0.4;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio (Elegancia y Ritmo) -->
+    <audio id="bg-music" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio>
+
+    <!-- SOBRE DE BIENVENIDA -->
+    <div id="envelope-container">
+        <div class="mb-12 text-center px-6">
+            <span class="block uppercase tracking-[0.6em] text-[9px] text-stone-400 mb-6 font-bold">Reserva la fecha</span>
+            <h2 class="font-serif-elegant text-3xl md:text-5xl text-stone-900 tracking-[0.2em] uppercase">Rodrigo & Estefany</h2>
+            <div class="divider"></div>
+        </div>
+
+        <div class="envelope-wrapper" id="envelope-trigger">
+            <div class="envelope" id="main-envelope">
+                <div class="letter shadow-xl">
+                    <span class="text-gold text-2xl mb-2">✨</span>
+                    <p class="font-serif-elegant text-[11px] font-bold text-stone-800 tracking-widest">R & E</p>
+                    <div class="w-8 h-px bg-stone-100 my-3"></div>
+                    <p class="font-cursive text-stone-500 text-2xl">Abrir</p>
+                </div>
+            </div>
+        </div>
+
+        <p class="mt-20 font-garamond italic text-stone-400 animate-pulse text-lg">Un sueño que comienza con tu presencia</p>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main id="main-content" class="hidden-content opacity-0 transition-opacity duration-1000">
+        
+        <!-- HERO -->
+        <section class="min-h-screen flex flex-col items-center justify-center p-6 py-24 bg-[#fdfaf6]">
+            <div class="polaroid" id="hero-polaroid">
+                <div class="polaroid-img-container">
+                    <img src="https://i.imgur.com/C6GeWb7.jpeg" alt="Novios">
+                    <div class="absolute inset-0 bg-stone-900/5 mix-blend-multiply"></div>
+                </div>
+                <div class="mt-12 text-center space-y-4 px-4">
+                    <span class="block uppercase tracking-[0.5em] text-[10px] text-stone-400 font-bold">Nuestra Boda Civil y Religiosa</span>
+                    <h1 class="font-serif-elegant text-5xl text-stone-900 italic">Rodrigo & Estefany</h1>
+                    <div class="divider"></div>
+                    <p class="uppercase tracking-[0.3em] text-[11px] text-stone-500 font-bold">Sábado, 03 de Enero de 2026</p>
+                </div>
+            </div>
+
+            <!-- Contador -->
+            <div class="flex flex-wrap gap-4 mt-16 mb-12 justify-center" id="countdown-container"></div>
+        </section>
+
+        <!-- MENSAJE IA -->
+        <section class="py-32 bg-white px-6 text-center border-y border-stone-100 relative overflow-hidden">
+            <div class="absolute -top-10 -left-10 text-stone-50 text-[200px] font-serif-elegant pointer-events-none select-none">“</div>
+            <div class="max-w-4xl mx-auto relative z-10">
+                <span class="font-cursive text-gold text-5xl block mb-10">Un mensaje del alma</span>
+                <div class="bg-stone-50 p-12 md:p-20 shadow-sm border border-stone-100 italic">
+                    <p id="ai-text" class="font-serif-elegant text-2xl md:text-4xl text-stone-800 leading-relaxed">
+                        Inspirando nuestra unión...
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- EVENTOS -->
+        <section class="py-24 px-6 bg-stone-50">
+            <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16">
+                <!-- Ceremonia -->
+                <div class="text-center md:text-left space-y-6">
+                    <span class="text-gold uppercase tracking-[0.4em] text-xs font-bold">La Ceremonia</span>
+                    <h2 class="font-serif-elegant text-4xl text-stone-900 italic leading-tight">Catedral Nuestra Señora de la Merced</h2>
+                    <p class="font-garamond text-xl text-stone-500">Puno, Perú · 17:00 HRS</p>
+                    <a href="https://maps.google.com/?q=Catedral+Nuestra+Señora+de+la+Merced+Puno" target="_blank" class="btn-gold">Ver mapa</a>
+                </div>
+                <!-- Recepción -->
+                <div class="text-center md:text-right space-y-6">
+                    <span class="text-gold uppercase tracking-[0.4em] text-xs font-bold">La Celebración</span>
+                    <h2 class="font-serif-elegant text-4xl text-stone-900 italic leading-tight">Complejo Municipal de Taraco</h2>
+                    <p class="font-garamond text-xl text-stone-500">Ciudad de Taraco · Posterior a la ceremonia</p>
+                    <a href="https://maps.google.com/?q=Municipalidad+Distrital+de+Taraco" target="_blank" class="btn-gold">Cómo llegar</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- PADRINOS -->
+        <section class="py-32 bg-white px-6">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-20">
+                    <h2 class="font-serif-elegant text-4xl text-stone-900 tracking-widest uppercase mb-4">Padrinos de Honor</h2>
+                    <p class="font-cursive text-gold text-3xl">Aquellos que nos guían</p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-10">
+                    <!-- Anillo -->
+                    <div class="bg-stone-50 p-10 text-center border border-stone-100 shadow-sm hover:shadow-md transition-all">
+                        <div class="text-stone-300 text-4xl mb-6">💍</div>
+                        <h3 class="font-serif-elegant font-bold text-xs uppercase tracking-[0.2em] text-stone-800 mb-4">Padrinos de Anillo</h3>
+                        <div class="divider !my-4 !w-8"></div>
+                        <p class="font-garamond italic text-xl text-stone-600">Ing. Abel Apomayta y Ing. Nilda De Quispe</p>
+                    </div>
+                    <!-- Arras -->
+                    <div class="bg-stone-50 p-10 text-center border border-stone-100 shadow-sm hover:shadow-md transition-all">
+                        <div class="text-stone-300 text-4xl mb-6">🪙</div>
+                        <h3 class="font-serif-elegant font-bold text-xs uppercase tracking-[0.2em] text-stone-800 mb-4">Padrinos de Arras</h3>
+                        <div class="divider !my-4 !w-8"></div>
+                        <p class="font-garamond italic text-xl text-stone-600">Dra. W. Yaneth y Lic. Kevin Condori</p>
+                    </div>
+                    <!-- Lazo -->
+                    <div class="bg-stone-50 p-10 text-center border border-stone-100 shadow-sm hover:shadow-md transition-all">
+                        <div class="text-stone-300 text-4xl mb-6">🤝</div>
+                        <h3 class="font-serif-elegant font-bold text-xs uppercase tracking-[0.2em] text-stone-800 mb-4">Padrinos de Lazo</h3>
+                        <div class="divider !my-4 !w-8"></div>
+                        <p class="font-garamond italic text-xl text-stone-600">Lic. Yhoan R. Mamani y Arq. Daniela Castro</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RSVP -->
+        <section class="py-32 bg-stone-900 text-white px-6 text-center">
+            <div class="max-w-2xl mx-auto">
+                <h2 class="font-cursive text-5xl mb-8">¿Nos acompañas?</h2>
+                <p class="text-stone-400 uppercase tracking-[0.3em] text-xs mb-12">Por favor confirma tu asistencia antes del 31 de Diciembre</p>
+                <button onclick="document.getElementById('rsvp-modal').classList.remove('hidden')" class="border border-white/20 hover:bg-white hover:text-stone-900 px-16 py-5 transition-all uppercase tracking-widest text-xs font-bold">Confirmar Asistencia</button>
+            </div>
+        </section>
+
+        <footer class="py-24 bg-[#fdfaf6] text-center border-t border-stone-100">
+            <h3 class="font-cursive text-5xl text-stone-900 mb-6 italic">Rodrigo & Estefany</h3>
+            <p class="text-stone-400 text-[9px] uppercase tracking-[0.8em] font-bold">Puno · 2026</p>
+        </footer>
+    </main>
+
+    <!-- MODAL RSVP -->
+    <div id="rsvp-modal" class="fixed inset-0 z-[600] hidden flex items-center justify-center p-6 bg-stone-900/90 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-lg p-12 md:p-16 relative shadow-2xl">
+            <button onclick="document.getElementById('rsvp-modal').classList.add('hidden')" class="absolute top-8 right-8 text-stone-300 hover:text-stone-900 text-2xl">✕</button>
+            <h3 class="font-serif-elegant text-3xl text-center mb-10 italic">Confirma tu asistencia</h3>
+            <form onsubmit="event.preventDefault(); alert('¡Muchas gracias! Rodrigo y Estefany esperan verte pronto.'); document.getElementById('rsvp-modal').classList.add('hidden')" class="space-y-8">
+                <div class="space-y-2">
+                    <label class="text-[10px] uppercase tracking-[0.2em] font-bold text-stone-400">Tu nombre completo</label>
+                    <input type="text" class="w-full p-4 border border-stone-100 bg-stone-50 outline-none focus:bg-white font-serif-elegant" placeholder="..." required>
+                </div>
+                <div class="space-y-2">
+                    <label class="text-[10px] uppercase tracking-[0.2em] font-bold text-stone-400">¿Asistirás?</label>
+                    <select class="w-full p-4 border border-stone-100 bg-stone-50 font-serif-elegant">
+                        <option>Sí, asistiré con gusto</option>
+                        <option>No podré asistir</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full btn-gold py-5 mt-4">Enviar Confirmación</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Música Toggle -->
+    <button id="music-toggle" class="fixed bottom-10 right-10 z-[550] hidden w-14 h-14 bg-white rounded-full shadow-2xl flex items-center justify-center border border-stone-100 text-stone-800 hover:scale-110 transition-transform">
+        <span id="music-icon" class="text-xl">⏸</span>
+    </button>
+
+    <!-- Gemini Script -->
+    <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://esm.sh/@google/genai@1.34.0",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3"
+  }
+}
+</script>
+
+    <script type="module">
+        import { GoogleGenAI } from "@google/genai";
+
+        const weddingDate = new Date('2026-01-03T17:00:00');
+        const trigger = document.getElementById('envelope-trigger');
+        const envelope = document.getElementById('main-envelope');
+        const container = document.getElementById('envelope-container');
+        const main = document.getElementById('main-content');
+        const music = document.getElementById('bg-music');
+        const musicToggle = document.getElementById('music-toggle');
+        const aiText = document.getElementById('ai-text');
+
+        // 1. Mensaje con Gemini
+        async function loadAiMessage() {
+            try {
+                const genAI = new GoogleGenAI({ apiKey: process.env.API_KEY });
+                const response = await genAI.models.generateContent({
+                    model: 'gemini-3-flash-preview',
+                    contents: `Genera una frase de 2 líneas muy romántica para la invitación de boda de Rodrigo y Estefany, que se casarán el 3 de enero de 2026 en Puno. Que sea elegante y hable sobre el destino y la eternidad.`,
+                });
+                aiText.innerText = response.text || "Nuestro amor florece en el frío de Puno para encender una llama que arderá por toda la eternidad.";
+            } catch (e) {
+                aiText.innerText = "Donde dos caminos se unen, comienza una historia eterna. Gracias por ser testigos de nuestro sueño bajo el cielo de Puno.";
+            }
+        }
+
+        // 2. Apertura
+        trigger.onclick = () => {
+            envelope.classList.add('open');
+            music.play().catch(() => {});
+            
+            setTimeout(() => {
+                container.style.opacity = '0';
+                setTimeout(() => {
+                    container.style.display = 'none';
+                    main.classList.remove('hidden-content');
+                    setTimeout(() => {
+                        main.style.opacity = '1';
+                        document.getElementById('hero-polaroid').classList.add('reveal');
+                        musicToggle.classList.remove('hidden');
+                        createParticles();
+                        loadAiMessage();
+                    }, 100);
+                }, 1100);
+            }, 1800);
+        };
+
+        // 3. Countdown
+        function updateCounter() {
+            const now = new Date();
+            const diff = weddingDate - now;
+            const target = document.getElementById('countdown-container');
+            
+            if (diff < 0) {
+                target.innerHTML = "<p class='font-serif-elegant text-gold italic text-2xl'>¡Hoy es el gran día!</p>";
+                return;
+            }
+
+            const d = Math.floor(diff / 864e5);
+            const h = Math.floor((diff % 864e5) / 36e5);
+            const m = Math.floor((diff % 36e5) / 6e4);
+            const s = Math.floor((diff % 6e4) / 1e3);
+
+            target.innerHTML = `
+                ${box(d, 'Días')} ${box(h, 'Hrs')} ${box(m, 'Min')} ${box(s, 'Seg')}
+            `;
+        }
+        function box(n, l) {
+            return `<div class="bg-white p-5 min-w-[90px] text-center border border-stone-100 shadow-sm">
+                <div class="text-3xl font-serif-elegant font-bold text-stone-900 mb-1">${n}</div>
+                <div class="text-[9px] uppercase tracking-widest text-stone-400 font-bold">${l}</div>
+            </div>`;
+        }
+        setInterval(updateCounter, 1000);
+        updateCounter();
+
+        // 4. Estética de partículas
+        function createParticles() {
+            for (let i = 0; i < 20; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.innerText = i % 3 === 0 ? '✨' : i % 3 === 1 ? '🌸' : '🤍';
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.top = '-5vh';
+                p.style.fontSize = (Math.random() * 15 + 10) + 'px';
+                p.style.animationDuration = (Math.random() * 12 + 15) + 's';
+                p.style.animationDelay = (Math.random() * 10) + 's';
+                document.body.appendChild(p);
+            }
+        }
+
+        // 5. Música
+        musicToggle.onclick = () => {
+            if (music.paused) { music.play(); document.getElementById('music-icon').innerText = '⏸'; }
+            else { music.pause(); document.getElementById('music-icon').innerText = '▶'; }
+        };
+    </script>
+</body>
+</html>
